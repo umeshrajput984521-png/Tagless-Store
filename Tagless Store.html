@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tagless Store</title>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- PayPal SDK (Sandbox Mode) -->
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="images/logo.png" alt="Tagless Logo"/>
+      <span>Tagless Store</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#hero">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+918767558141" class="phone"><i class="fa-solid fa-phone"></i> +91 8767558141</a>
+    </nav>
+
+    <button class="cart-btn" id="openCart" aria-label="Open cart">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1>Tagless T-shirts</h1>
+      <p><b>Made for all-day comfort and modern style.</b></p>
+      <!-- ✅ FIXED: Proper button class -->
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="products">
+    <h2>Featured Products</h2>
+    <div class="grid">
+
+      <!-- Product 1 -->
+      <article class="card">
+        <img src="picture/shirt.png" alt="DEAD RICH Tee"/>
+        <h3>💀 DEAD RICH — 'Cause money talks.</h3>
+        <p class="price"><b>Stock Available</b></p>
+        <label>Select Size:</label>
+        <select class="size-select" data-name="DEAD RICH Tee">
+          <option value="M" data-price="199">M - ₹199</option>
+          <option value="L" data-price="299">L - ₹299</option>
+          <option value="XL" data-price="399">XL - ₹399</option>
+        </select>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="card">
+        <img src="jack/dollar.png" alt="DON’T QUIT Tee"/>
+        <h3>💀 DON’T QUIT. STACK. SLAY. SURVIVE. 💸</h3>
+        <p class="price"><b>Stock Available</b></p>
+        <label>Select Size:</label>
+        <select class="size-select" data-name="DON'T QUIT Tee">
+          <option value="M" data-price="199">M - ₹199</option>
+          <option value="L" data-price="299">L - ₹299</option>
+          <option value="XL" data-price="399">XL - ₹399</option>
+        </select>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </article>
+
+      <!-- Product 3 -->
+      <article class="card">
+        <img src="hack/dead.png" alt="LEGACY OF WEALTH Tee"/>
+        <h3>👑 LEGACY OF WEALTH — Built, not bought.</h3>
+        <p class="price"><b>Stock Available</b></p>
+        <label>Select Size:</label>
+        <select class="size-select" data-name="LEGACY OF WEALTH Tee">
+          <option value="M" data-price="199">M - ₹199</option>
+          <option value="L" data-price="299">L - ₹299</option>
+          <option value="XL" data-price="399">XL - ₹399</option>
+        </select>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </article>
+
+      <!-- Product 4 -->
+      <article class="card">
+        <img src="t shirt/legacy.png" alt="Dollar is the Strength Tee"/>
+        <h3>🔥 Dollar is the Strength. Legacy is the Flame. 🔥</h3>
+        <p class="price"><b>Stock Available</b></p>
+        <label>Select Size:</label>
+        <select class="size-select" data-name="Dollar Strength Tee">
+          <option value="M" data-price="199">M - ₹199</option>
+          <option value="L" data-price="299">L - ₹299</option>
+          <option value="XL" data-price="399">XL - ₹399</option>
+        </select>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="contact">
+    <div class="contact-card">
+      <h2>About Us</h2>
+      <p>At <b>Tagless Store</b>, comfort meets style. We craft premium tagless tees for everyday wear — soft fabrics, modern fit, and lasting quality.</p>
+      <ul>
+        <li>✅ Soft & Breathable Fabric</li>
+        <li>✅ Modern & Stylish Fit</li>
+        <li>✅ Affordable & Durable</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="contact">
+    <div class="contact-card">
+      <h2>Customer Reviews</h2>
+      <p>“Super comfortable t-shirts, I wear them every day!” — Rahul</p>
+      <p>“Great quality at such an affordable price. Highly recommend!” — Priya</p>
+      <p>“I love the fit and style. Definitely buying more.” — Amit</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="contact-card">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <!-- ✅ FIXED: Added proper IDs -->
+        <input type="text" id="name" placeholder="Your Name" required/>
+        <input type="email" id="email" placeholder="Your Email" required/>
+        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="contact">
+    <div class="contact-card">
+      <p>&copy; 2025 Tagless Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close" id="closeCart" aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-summary">
+      <div class="line">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">₹0.00</strong>
+      </div>
+      <div id="paypal-button-container"></div>
+    </div>
+  </aside>
+
+  <!-- Generic Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div id="modalBody">Done!</div>
+      <button class="btn" id="modalOk">OK</button>
+    </div>
+  </div>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
